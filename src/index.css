@@ -1,0 +1,311 @@
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #1a1a1a;
+}
+
+button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pin-lock {
+  max-width: 320px;
+  margin: 15vh auto 0;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.pin-lock input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 12px;
+  font-size: 22px;
+  letter-spacing: 8px;
+  text-align: center;
+  border: 1px solid #c8d0da;
+  border-radius: 8px;
+}
+
+.pin-lock button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.pin-erreur {
+  min-height: 20px;
+  color: #b91c1c;
+  font-size: 14px;
+}
+#root {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.carte-solde {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0;
+  padding: 20px;
+  background: #1d4ed8;
+  color: white;
+  border-radius: 14px;
+}
+
+.carte-solde strong {
+  font-size: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.actions button {
+  flex: 1;
+}
+
+button.secondaire {
+  background: #e2e8f0;
+  color: #1a1a1a;
+}
+
+button.retrait-btn {
+  background: #b45309;
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  border-left: 4px solid #15803d;
+}
+
+.liste li.retrait {
+  border-left-color: #b45309;
+}
+
+.liste li div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.liste small,
+.indice {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.liste li.depot span {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.liste li.retrait span {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formulaire label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.formulaire input,
+.formulaire select {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #c8d0da;
+  border-radius: 8px;
+  background: white;
+}
+
+.erreur {
+  min-height: 20px;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+}
+.pleine-largeur {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.filtres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.filtres label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.filtres input,
+.filtres select {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #c8d0da;
+  border-radius: 8px;
+  background: white;
+}
+
+.liste li .droite {
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.liste li .mini-actions {
+  flex-direction: row;
+  gap: 6px;
+}
+
+button.mini {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #e2e8f0;
+  color: #1a1a1a;
+}
+
+button.danger {
+  background: #b91c1c;
+  color: white;
+}
+
+.fond-dialogue {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialogue {
+  width: 100%;
+  max-width: 360px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+.carte-objectif {
+  margin: 12px 0;
+  padding: 14px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.objectif-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.barre {
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barre-remplie {
+  height: 100%;
+  background: #1d4ed8;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.barre-remplie.atteint {
+  background: #15803d;
+}
+
+.objectif-detail {
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+
+.objectif-ok {
+  margin: 4px 0 0;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.carte-objectif .indice {
+  margin: 2px 0;
+}
+.entete-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.section {
+  margin: 16px 0;
+  padding: 14px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.section h3 {
+  margin-top: 0;
+}
+
+.zone-danger h3 {
+  color: #b91c1c;
+}
+
+.succes {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: #15803d;
+  font-size: 14px;
+}
