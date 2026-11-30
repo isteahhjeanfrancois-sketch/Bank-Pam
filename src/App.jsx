@@ -5,14 +5,17 @@ import Home from "./pages/Home.jsx";
 import History from "./pages/History.jsx";
 import Goal from "./pages/Goal.jsx";
 import Settings from "./pages/Settings.jsx";
+import Rapprochement from "./pages/Rapprochement.jsx";
 import NewTransaction from "./pages/NewTransaction.jsx";
 import { useTransactions } from "./hooks/useTransactions.js";
 import { useObjectif } from "./hooks/useObjectif.js";
+import { useRapprochement } from "./hooks/useRapprochement.js";
 
 function Application({ onVerrouiller }) {
   const { transactions, solde, ajouter, modifier, supprimer } = useTransactions();
   const { objectif, definir, supprimer: supprimerObjectif } = useObjectif();
-  // ecran : { page: "accueil" | "nouvelle" | "historique" | "edition" | "objectif" | "parametres", ... }
+  const { dernier, enregistrer } = useRapprochement();
+  // ecran : { page: "accueil" | "nouvelle" | "historique" | "edition" | "objectif" | "parametres" | "rapprochement", ... }
   const [ecran, setEcran] = useState({ page: "accueil" });
 
   const versAccueil = () => setEcran({ page: "accueil" });
@@ -83,14 +86,30 @@ function Application({ onVerrouiller }) {
     );
   }
 
+  if (ecran.page === "rapprochement") {
+    return (
+      <Rapprochement
+        transactions={transactions}
+        dernier={dernier}
+        onAjuster={(donnees) =>
+          ajouter({ ...donnees, note: "Ajustement (rapprochement)" })
+        }
+        onEnregistrer={enregistrer}
+        onRetour={versAccueil}
+      />
+    );
+  }
+
   return (
     <Home
       solde={solde}
       transactions={transactions}
       objectif={objectif}
+      dernierRapprochement={dernier}
       onNouvelle={(type) => setEcran({ page: "nouvelle", type })}
       onHistorique={versHistorique}
       onObjectif={() => setEcran({ page: "objectif" })}
+      onRapprochement={() => setEcran({ page: "rapprochement" })}
       onParametres={() => setEcran({ page: "parametres" })}
       onVerrouiller={onVerrouiller}
     />

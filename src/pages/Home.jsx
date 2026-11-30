@@ -3,18 +3,25 @@ import GoalProgress from "../components/GoalProgress.jsx";
 import { formatHTG } from "../utils/money.js";
 import { MOYENS, TYPES } from "../utils/libelles.js";
 import { filtrerTransactions } from "../utils/filtres.js";
+import { joursDepuis } from "../utils/rapprochement.js";
 
 export default function Home({
   solde,
   transactions,
   objectif,
+  dernierRapprochement,
   onNouvelle,
   onHistorique,
   onObjectif,
+  onRapprochement,
   onParametres,
   onVerrouiller,
 }) {
   const dernieres = filtrerTransactions(transactions).slice(0, 5);
+
+  // Rappel : aucune vérification depuis 7 jours (ou jamais).
+  const jours = joursDepuis(dernierRapprochement ? dernierRapprochement.date : null);
+  const rappel = transactions.length > 0 && (jours === null || jours >= 7);
 
   return (
     <div>
@@ -38,6 +45,14 @@ export default function Home({
           − Retrait
         </button>
       </div>
+
+      {rappel && (
+        <button className="rappel" onClick={onRapprochement}>
+          {jours === null
+            ? "Vérifiez votre solde réel (MonCash / NatCash)"
+            : `Dernière vérification il y a ${jours} jours : vérifier maintenant`}
+        </button>
+      )}
 
       <GoalProgress solde={solde} objectif={objectif} onOuvrir={onObjectif} />
 
@@ -66,6 +81,9 @@ export default function Home({
 
       <button className="secondaire pleine-largeur" onClick={onHistorique}>
         Voir tout l'historique
+      </button>
+      <button className="secondaire pleine-largeur" onClick={onRapprochement}>
+        Vérifier avec MonCash / NatCash
       </button>
     </div>
   );

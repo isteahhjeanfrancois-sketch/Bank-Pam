@@ -47,3 +47,14 @@ export function effacerTout() {
     // Ignoré : le stockage peut être indisponible.
   }
 }
+
+// Dernière vérification (rapprochement) avec MonCash / NatCash.
+const CLE_RAPPROCHEMENT = "bankpam_rapprochement";
+
+export function chargerRapprochement() {
+  return lire(CLE_RAPPROCHEMENT, null);
+}
+
+export function sauvegarderRapprochement(rapprochement) {
+  return ecrire(CLE_RAPPROCHEMENT, rapprochement);
+}

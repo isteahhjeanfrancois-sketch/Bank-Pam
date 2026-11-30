@@ -309,3 +309,37 @@ button.danger {
   color: #15803d;
   font-size: 14px;
 }
+.resultat {
+  margin: 12px 0;
+  padding: 14px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.resultat p {
+  margin: 4px 0;
+}
+
+.resultat-ok {
+  border-left: 4px solid #15803d;
+}
+
+.resultat-ecart {
+  border-left: 4px solid #b45309;
+}
+
+.resultat-titre {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+button.rappel {
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 14px;
+  text-align: left;
+}
